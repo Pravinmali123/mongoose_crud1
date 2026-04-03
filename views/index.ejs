@@ -1,0 +1,45 @@
+<form action="/creatdata">
+    <input type="hidden" name="id" value="<%= (editdata) ? editdata._id : "" %>">
+   <input type="text" name="name"  placeholder="type your Name" value="<%= (editdata) ? editdata.name : "" %>">
+   <input type="text" name="course" placeholder="type your Course"  value="<%= (editdata) ? editdata.course : "" %>">
+   <input type="number" name="roll"  placeholder="type your Roll Number" value="<%= (editdata) ? editdata.roll : "" %>">
+   <input type="text" name="city" placeholder="type your City" value="<%= (editdata) ? editdata.city : "" %>">
+   <input type="submit" name="submit"  id="">
+</form>
+<form action="/searchdata">
+   <input type="search" name="search" id="" placeholder="Search your Data">
+   <input type="submit" name="" id="" value="search">
+</form>
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Course</th>
+        <th>Roll Number</th>
+        <th>City</th>
+        <th>DELETE</th>
+        <th>UPDATE</th>
+    </tr>
+    <tbody>
+    <% data.map((i , index)=> {
+        %>
+        <tr>
+            <td>
+                <%= i.name %>
+            </td>
+            <td> <%= i.course %></td>
+            <td> <%= i.roll %></td>
+            <td> <%= i.city %></td>
+            <td>
+                <button>
+                    <a href="/deletedata/<%= i._id %>">DELETE</a>
+                </button>
+            </td>
+            <td>
+                <button>
+                    <a href="/updata/<%= i._id %>">UPDATE</a>
+                </button>
+            </td>
+        </tr>
+        <% }) %>
+        </tbody>
+</table>
